@@ -1,0 +1,354 @@
+:root {
+  /* Palette */
+  --pastel-pink: #ffd6e8;
+  --lavender: #e9d7ff;
+  --baby-blue: #d6f0ff;
+  --soft-gold: #FFE8B5;
+  --text-dark: #5d4037;
+  --text-light: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  
+  /* Fonts */
+  --font-heading: 'Dancing Script', cursive;
+  --font-body: 'Poppins', sans-serif;
+  --font-banner: 'Playfair Display SC', serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* --- GLOBAL BODY BACKGROUND --- */
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  /* The Pastel Gradient Background */
+  background: linear-gradient(-45deg, #ffd6e8, #e9d7ff, #d6f0ff, #fff0f5);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Animation Keyframes */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- SPECIAL BODY STYLE FOR MEMORIES PAGE --- */
+.memories-page-body {
+    overflow: hidden; /* Prevent scrolling so balloons stay on screen */
+    justify-content: flex-start; /* Push video to top, not center vertically */
+    padding-top: 20px;
+}
+
+/* --- FLOATING PARTICLES (Landing/Final Page) --- */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.6;
+  pointer-events: none;
+  animation: floatUp 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* --- GLASS CONTAINER (Cards) --- */
+.container {
+  width: 90%;
+  max-width: 600px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  z-index: 10;
+  animation: fadeIn 1s ease-out;
+  margin: 1rem 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- TYPOGRAPHY --- */
+h1, h2, h3 { font-family: var(--font-heading); color: var(--text-dark); }
+h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+p { margin-bottom: 1.5rem; line-height: 1.6; }
+
+/* --- BUTTONS --- */
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(45deg, var(--pastel-pink), var(--lavender));
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 1rem;
+}
+.btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(255, 182, 193, 0.6); }
+.btn:active { transform: scale(0.98); }
+
+/* --- PHOTO FRAMES (For Surprise/Landing) --- */
+.photo-frame {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background: rgba(255,255,255,0.5);
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  position: relative;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- MUSIC TOGGLE --- */
+.music-toggle {
+  position: fixed; top: 20px; right: 20px; z-index: 100;
+  background: rgba(255,255,255,0.7);
+  border: none; border-radius: 50%; width: 45px; height: 45px;
+  cursor: pointer; font-size: 1.2rem;
+  backdrop-filter: blur(5px);
+}
+
+/* --- CONFETTI CANVAS --- */
+#confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+/* =========================================
+   NEW VIDEO PAGE STYLES (Memories)
+   ========================================= */
+
+/* 3-Column Layout Container */
+/* --- UPDATED VIDEO LAYOUT (Fixes Balloon Clicking) --- */
+.video-layout-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 1200px;
+    gap: 20px;
+    padding: 10px;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    /* NEW: Let clicks pass through the empty spaces to hit balloons */
+    pointer-events: none; 
+}
+
+/* Re-enable clicking for the video and text, otherwise you can't play the video! */
+.center-video-section, 
+.side-banner,
+.btn {
+    pointer-events: auto;
+    position: relative; 
+    z-index: 20; /* Ensure content is above balloons */
+}
+
+/* Ensure Balloons are clickable */
+.balloon {
+    /* ... existing styles ... */
+    z-index: 15; /* Put balloons betwen background and video */
+    cursor: pointer;
+    /* Ensure touch works */
+    touch-action: manipulation; 
+}
+
+/* Center Video Section */
+.center-video-section {
+    flex: 2;
+    text-align: center;
+    max-width: 600px;
+}
+
+.video-frame {
+    width: 100%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 3px solid rgba(255, 214, 232, 0.8);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.video-frame video {
+    width: 100%;
+    display: block;
+    max-height: 70vh;
+    object-fit: cover;
+}
+
+/* The Name "SWARA" */
+.main-name {
+    font-family: var(--font-banner);
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    margin-top: 1rem;
+    letter-spacing: 4px;
+    text-shadow: 2px 2px 4px rgba(255, 182, 193, 0.5);
+    animation: subtleBounce 2s infinite ease-in-out;
+}
+
+@keyframes subtleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Side Banners (Happy Birthday Text) */
+.side-banner {
+    flex: 0.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-banner);
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    opacity: 0.8;
+}
+
+.side-banner span {
+    display: block;
+    animation: wavyText 2s ease-in-out infinite;
+}
+
+.side-banner span:nth-child(odd) { animation-delay: 0.1s; }
+.side-banner span:nth-child(even) { animation-delay: 0.3s; }
+
+@keyframes wavyText {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+}
+
+/* =========================================
+   BALLOONS & POPUP MESSAGES
+   ========================================= */
+
+#balloon-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 60px;
+    height: 75px;
+    background: radial-gradient(circle at 50% 30%, var(--pastel-pink), var(--lavender));
+    border-radius: 50%;
+    opacity: 0.9;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1);
+    pointer-events: auto; /* Allow clicking */
+    cursor: pointer;
+    animation: floatUpBalloon var(--float-duration) linear infinite;
+    animation-delay: var(--float-delay);
+    left: var(--left-pos);
+    transition: transform 0.2s;
+}
+
+/* String for balloon */
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: rgba(0,0,0,0.2);
+    transform: translateX(-50%);
+}
+
+.balloon:active {
+    transform: scale(1.2);
+    opacity: 0;
+    transition: 0.1s;
+}
+
+@keyframes floatUpBalloon {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9;}
+    100% { transform: translateY(-120vh) rotate(20deg); opacity: 0.7; }
+}
+
+/* Popup Message Box */
+#balloon-message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 1.5rem 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(169, 132, 225, 0.3);
+    z-index: 100;
+    text-align: center;
+    border: 2px solid var(--pastel-pink);
+    transition: all 0.3s ease-in-out;
+}
+
+#balloon-message-box.hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    pointer-events: none;
+}
+
+#balloon-message-text {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 768px) {
+    .main-name { font-size: 2.5rem; }
+    .side-banner { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .container { width: 95%; padding: 1.5rem; }
+    
+    /* Hide side banners on phone to fit video */
+    .side-banner { display: none; }
+    .video-layout-container { gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
